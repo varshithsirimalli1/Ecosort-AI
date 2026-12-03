@@ -5,6 +5,7 @@ from typing import Any
 from app.services.gemini_service import (
     GeminiServiceError,
     _parse_gemini_payload,
+    _sanitize_model_name,
     get_gemini_analyzer,
 )
 import main
@@ -114,6 +115,12 @@ def test_invalid_gemini_response_handling(client: Any):
         files={"file": ("food.jpg", img_bytes, "image/jpeg")},
     )
     assert res.status_code == 502
+
+
+def test_model_name_sanitization():
+    assert _sanitize_model_name("gem=ini-3.5-flash-lite") == "gemini-3.5-flash-lite"
+    assert _sanitize_model_name("  gemini-3.6-flash  ") == "gemini-3.6-flash"
+    assert _sanitize_model_name("") == "gemini-3.5-flash-lite"
 
 
 def test_user_cannot_access_or_delete_another_users_analysis(client: Any):

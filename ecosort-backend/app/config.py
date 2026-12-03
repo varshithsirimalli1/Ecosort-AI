@@ -31,6 +31,13 @@ def _parse_origins(frontend_url: str, allowed_origins_raw: str) -> List[str]:
     return origins
 
 
+def _sanitize_gemini_model(value: str | None, default: str = "gemini-3.5-flash-lite") -> str:
+    cleaned = (value or "").strip()
+    if not cleaned or "=" in cleaned or any(ch.isspace() for ch in cleaned):
+        return default
+    return cleaned
+
+
 class Settings(BaseModel):
     """Runtime configuration for EcoSort AI backend."""
 
@@ -40,8 +47,7 @@ class Settings(BaseModel):
     )
     gemini_api_key: str = Field(default_factory=lambda: os.getenv("GEMINI_API_KEY", "").strip())
     gemini_model: str = Field(
-        default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
-        or "gemini-3.5-flash-lite"
+        default_factory=lambda: _sanitize_gemini_model(os.getenv("GEMINI_MODEL"))
     )
     jwt_secret_key: str = Field(default_factory=lambda: os.getenv("JWT_SECRET_KEY", "").strip())
     jwt_algorithm: str = "HS256"

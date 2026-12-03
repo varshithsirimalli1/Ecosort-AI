@@ -82,13 +82,36 @@ def _parse_gemini_payload(raw_text: str) -> GeminiWasteAnalysisSchema:
     return validated
 
 
+FALLBACK_GEMINI_MODELS = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash",
+)
+
+
+def _sanitize_model_name(name: str | None) -> str:
+    cleaned = (name or "").strip()
+    if not cleaned or "=" in cleaned or any(ch.isspace() for ch in cleaned):
+        return FALLBACK_GEMINI_MODELS[0]
+    return cleaned
+
+
 class GeminiWasteAnalyzer:
     """Reusable Google Gemini image analysis service."""
 
     def __init__(self, api_key: str | None = None, model_name: str | None = None) -> None:
         settings = get_settings()
         self.api_key = (api_key if api_key is not None else settings.gemini_api_key).strip()
-        self.model_name = (model_name if model_name is not None else settings.gemini_model).strip()
+        raw_model = model_name if model_name is not None else settings.gemini_model
+        self.model_name = _sanitize_model_name(raw_model)
+
+    def _candidate_models(self) -> list[str]:
+        models: list[str] = []
+        for m in [self.model_name, *FALLBACK_GEMINI_MODELS]:
+            if m and m not in models:
+                models.append(m)
+        return models
 
     def analyze_image(self, image_bytes: bytes, mime_type: str) -> GeminiWasteAnalysisSchema:
         """Send validated image bytes to Google Gemini and return validated structured output."""
@@ -97,40 +120,53 @@ class GeminiWasteAnalyzer:
                 "GEMINI_API_KEY is not configured on the backend."
             )
 
-        try:
-            client = genai.Client(
-                api_key=self.api_key,
-                http_options=types.HttpOptions(timeout=45_000),
-            )
-            prompt = (
-                "Analyze this image for food waste identification, classification, food safety caution, "
-                "waste prevention, reuse options, composting suitability, packaging recycling guidance, "
-                "responsible disposal, environmental impact awareness, additional practical tips, and "
-                "any uncertainty notes. Return strictly valid JSON matching the schema."
-            )
-            response = client.models.generate_content(
-                model=self.model_name,
-                contents=[
-                    types.Part.from_bytes(data=image_bytes, mime_type=mime_type),
-                    prompt,
-                ],
-                config=types.GenerateContentConfig(
-                    system_instruction=ECOSORT_SYSTEM_INSTRUCTION,
-                    response_mime_type="application/json",
-                    response_schema=GeminiWasteAnalysisSchema,
-                    temperature=0.2,
-                ),
-            )
-        except GeminiServiceError:
-            raise
-        except Exception as exc:
-            logger.exception("Gemini API call failed: %s", exc)
-            raise GeminiServiceError(
-                "Unable to complete AI image analysis at this time. Please try again shortly."
-            ) from exc
+        client = genai.Client(
+            api_key=self.api_key,
+            http_options=types.HttpOptions(
+                timeout=35_000,
+                retry_options=types.HttpRetryOptions(attempts=1),
+            ),
+        )
+        prompt = (
+            "Analyze this image for food waste identification, classification, food safety caution, "
+            "waste prevention, reuse options, composting suitability, packaging recycling guidance, "
+            "responsible disposal, environmental impact awareness, additional practical tips, and "
+            "any uncertainty notes. Return strictly valid JSON matching the schema."
+        )
+        config = types.GenerateContentConfig(
+            system_instruction=ECOSORT_SYSTEM_INSTRUCTION,
+            response_mime_type="application/json",
+            response_schema=GeminiWasteAnalysisSchema,
+            temperature=0.2,
+        )
 
-        raw_text = getattr(response, "text", None) or ""
-        return _parse_gemini_payload(raw_text)
+        last_exc: Exception | None = None
+        for candidate_model in self._candidate_models():
+            try:
+                response = client.models.generate_content(
+                    model=candidate_model,
+                    contents=[
+                        types.Part.from_bytes(data=image_bytes, mime_type=mime_type),
+                        prompt,
+                    ],
+                    config=config,
+                )
+                raw_text = getattr(response, "text", None) or ""
+                return _parse_gemini_payload(raw_text)
+            except GeminiServiceError as exc:
+                last_exc = exc
+                logger.warning("Model %s returned invalid structured output: %s", candidate_model, exc)
+            except Exception as exc:
+                last_exc = exc
+                err_msg = str(exc)
+                logger.warning("Gemini model %s failed: %s", candidate_model, err_msg)
+                if "API_KEY_INVALID" in err_msg or "API key not valid" in err_msg:
+                    break
+
+        logger.error("All Gemini candidate models failed. Last error: %s", last_exc)
+        raise GeminiServiceError(
+            "Unable to complete AI image analysis at this time. Please try again shortly."
+        ) from last_exc
 
 
 def get_gemini_analyzer() -> GeminiWasteAnalyzer:
