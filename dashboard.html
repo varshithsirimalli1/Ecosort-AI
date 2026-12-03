@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | EcoSort AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/ecosort-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-require-auth="true">
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logos/ecosort-logo.svg" alt="EcoSort AI Logo">
+        <span>EcoSort AI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" aria-label="Authenticated navigation">
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="analyze.html" class="nav-link">Analyze Waste</a>
+        <a href="history.html" class="nav-link">History</a>
+        <a href="education.html" class="nav-link">Education</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="analyze.html" class="btn btn-primary btn-sm">+ Quick Upload</a>
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 48px;">
+    <section class="dashboard-top">
+      <div>
+        <span class="badge badge-green" style="margin-bottom: 8px;">Personal Sustainability Tracker</span>
+        <h1 id="dashboard-welcome" style="margin-bottom: 4px;">Welcome back!</h1>
+        <p style="color: var(--text-muted); margin: 0;">Track your analyzed food waste, confirmed actions, and EcoScore progress.</p>
+      </div>
+      <div>
+        <a href="analyze.html" class="btn btn-primary">Analyze Waste Image</a>
+      </div>
+    </section>
+
+    <div id="dashboard-alert" class="alert alert-error hidden"></div>
+
+    <section class="kpi-grid" aria-label="Key sustainability metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Analyses</div>
+        <div class="kpi-value" id="stat-total-analyses">0</div>
+        <div class="kpi-sub">Saved AI assessments</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Categories Analyzed</div>
+        <div class="kpi-value" id="stat-categories-count">0</div>
+        <div class="kpi-sub">Unique waste streams</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Prevention Reviewed</div>
+        <div class="kpi-value" id="stat-prevention-reviewed">0</div>
+        <div class="kpi-sub">Analyses with prevention tips</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Composting Confirmed</div>
+        <div class="kpi-value" id="stat-composting-confirmed">0</div>
+        <div class="kpi-sub">User-verified compost actions</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Recycling Confirmed</div>
+        <div class="kpi-value" id="stat-recycling-confirmed">0</div>
+        <div class="kpi-sub">User-verified recycle actions</div>
+      </div>
+    </section>
+
+    <section class="dashboard-main-grid">
+      <article class="card ecoscore-card">
+        <div class="ecoscore-header">
+          <div>
+            <span class="badge badge-green" id="ecoscore-level-badge">Seedling</span>
+            <h2 style="margin: 8px 0 4px;">Your EcoScore</h2>
+            <p id="ecoscore-level-desc" style="margin: 0; font-size: 0.92rem; color: var(--text-muted);">
+              Loading your sustainability tier...
+            </p>
+          </div>
+          <div class="ecoscore-ring" id="ecoscore-ring" style="--pct: 0;">
+            <div class="ecoscore-ring-inner">
+              <span class="ecoscore-number" id="ecoscore-value">0</span>
+              <span class="ecoscore-unit">POINTS</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted);">
+            <span id="ecoscore-progress-label">Next tier progress</span>
+            <span id="ecoscore-next-points">0 pts to go</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="ecoscore-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <strong>Transparent Scoring Formula:</strong>
+          <span id="ecoscore-rule-text">Points are awarded only when you explicitly confirm completing an action.</span>
+          <div class="formula-weights" id="ecoscore-weights"></div>
+        </div>
+
+        <h3 style="margin-top: 20px; margin-bottom: 6px; font-size: 1.05rem;">Sustainability Achievements</h3>
+        <div class="achievements-grid" id="achievements-grid"></div>
+      </article>
+
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <article class="card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+            <h2 style="margin: 0; font-size: 1.2rem;">Recent Analyses</h2>
+            <a href="history.html" class="btn btn-outline btn-sm">View All</a>
+          </div>
+          <div id="recent-analyses-list" class="recent-list">
+            <p style="color: var(--text-light); margin: 0;">Loading recent analyses...</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 style="margin: 0 0 12px; font-size: 1.2rem;">Recent Confirmed Activities</h2>
+          <div id="recent-activities-list" class="recent-list">
+            <p style="color: var(--text-light); margin: 0;">Loading confirmed activities...</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-bottom: 10px; font-size: 1.2rem;">Category Breakdown &amp; Progress Over Time</h2>
+      <div class="grid-2" id="dashboard-breakdowns">
+        <div>
+          <h3 style="font-size: 0.98rem;">Analyzed Categories</h3>
+          <div id="category-breakdown-list" class="recent-list"></div>
+        </div>
+        <div>
+          <h3 style="font-size: 0.98rem;">Daily Confirmed Activity Log</h3>
+          <div id="progress-timeline-list" class="recent-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

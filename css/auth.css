@@ -1,0 +1,95 @@
+/* Authentication Pages (Login & Register) */
+
+.auth-page {
+  min-height: calc(100vh - 150px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 20px;
+  background: radial-gradient(circle at top left, #DCFCE7 0%, rgba(248, 250, 248, 0) 50%);
+}
+
+.auth-shell {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-aside {
+  background: linear-gradient(155deg, #14532D 0%, #16A34A 100%);
+  color: #FFFFFF;
+  padding: 40px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-aside h2 {
+  color: #FFFFFF;
+  font-size: 1.75rem;
+  margin-bottom: 14px;
+}
+
+.auth-aside p {
+  color: #DCFCE7;
+  font-size: 0.96rem;
+}
+
+.auth-benefits {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+
+.auth-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #ECFDF5;
+  font-size: 0.92rem;
+}
+
+.auth-form-panel {
+  padding: 40px 38px;
+}
+
+.auth-form-panel h1 {
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  margin-bottom: 24px;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 1rem;
+  margin-top: 6px;
+}
+
+.auth-footer-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.auth-footer-link a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.auth-footer-link a:hover {
+  text-decoration: underline;
+}

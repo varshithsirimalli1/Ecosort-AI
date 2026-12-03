@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyze Waste | EcoSort AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/ecosort-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/analyze.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-require-auth="true">
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logos/ecosort-logo.svg" alt="EcoSort AI Logo">
+        <span>EcoSort AI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" aria-label="Authenticated navigation">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="analyze.html" class="nav-link active">Analyze Waste</a>
+        <a href="history.html" class="nav-link">History</a>
+        <a href="education.html" class="nav-link">Education</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 56px;">
+    <section class="page-header">
+      <span class="badge badge-green" style="margin-bottom: 8px;">Gemini Vision Analysis</span>
+      <h1>Analyze Food Waste or Packaging</h1>
+      <p>Upload a clear image (JPG, JPEG, PNG, or WEBP up to 8 MB) to receive structured sustainability and safety guidance.</p>
+    </section>
+
+    <section class="analyze-layout">
+      <div class="card">
+        <div id="analyze-alert" class="alert alert-error hidden" role="alert"></div>
+
+        <input type="file" id="waste-file-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden">
+
+        <div id="upload-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drag and drop a waste image">
+          <div class="dropzone-icon">
+            <img src="assets/icons/compost.svg" alt="Upload icon" style="width: 34px; height: 34px;">
+          </div>
+          <h3 style="margin-bottom: 6px;">Drag &amp; drop an image here</h3>
+          <p style="color: var(--text-muted); margin: 0 0 14px;">or click to browse files from your device</p>
+          <span class="badge badge-green">JPG, JPEG, PNG, WEBP &bull; Max 8 MB</span>
+        </div>
+
+        <div id="image-preview-box" class="preview-box hidden">
+          <div class="preview-img-wrap">
+            <img id="preview-img" src="" alt="Selected waste preview">
+          </div>
+          <div class="preview-meta">
+            <div>
+              <strong id="preview-filename">image.jpg</strong>
+              <div id="preview-filesize" style="font-size: 0.84rem; color: var(--text-light);">0 KB</div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" id="remove-image-btn" class="btn btn-outline btn-sm">Remove Image</button>
+              <button type="button" id="start-analysis-btn" class="btn btn-primary btn-sm">Start AI Analysis</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="upload-status-panel" class="upload-status-panel hidden">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="spinner spinner-green"></div>
+            <strong id="analysis-status-text">Uploading image...</strong>
+          </div>
+          <div class="analysis-progress-bar">
+            <div id="analysis-progress-fill" class="analysis-progress-fill"></div>
+          </div>
+          <p id="analysis-status-sub" style="margin: 0; font-size: 0.86rem; color: var(--text-muted);">
+            Your image is processed temporarily and never permanently stored on the server.
+          </p>
+        </div>
+      </div>
+
+      <aside style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="card">
+          <h3>Tips for accurate analysis</h3>
+          <ul class="edu-list" style="margin-bottom: 0;">
+            <li>Use bright, even lighting so colors, textures, and packaging labels are visible.</li>
+            <li>Separate mixed items slightly when possible so Gemini can distinguish food from packaging.</li>
+            <li>If the item looks unclear or ambiguous, EcoSort AI will report uncertainty rather than guessing.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Important safety reminder</h3>
+          <p style="color: var(--text-muted); margin: 0;">
+            EcoSort AI cannot guarantee that food is safe to eat from a photograph alone. Always follow reliable food-safety guidance regarding temperature, storage duration, odor, and spoilage.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/analyze.js"></script>
+</body>
+</html>

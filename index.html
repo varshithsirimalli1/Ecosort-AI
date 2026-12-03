@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoSort AI - AI-Powered Food Waste Management and Environmental Awareness Platform.">
+  <title>EcoSort AI | Turn Food Waste Into Sustainable Choices</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/ecosort-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logos/ecosort-logo.svg" alt="EcoSort AI Logo">
+        <span>EcoSort AI</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="education.html" class="nav-link">Education</a>
+      </nav>
+
+      <div class="nav-actions" id="nav-auth-actions">
+        <a href="login.html" class="btn btn-outline btn-sm" data-guest-only>Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm" data-guest-only>Sign Up</a>
+        <a href="dashboard.html" class="btn btn-secondary btn-sm hidden" data-auth-only>Dashboard</a>
+        <button type="button" class="btn btn-outline btn-sm hidden" id="nav-logout-btn" data-auth-only>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span>AI-Powered Food Waste &amp; Sustainability Guidance</span>
+          </div>
+          <h1>Turn Food Waste Into Sustainable Choices.</h1>
+          <p class="hero-subtitle">
+            Upload an image of food waste and let AI help you understand how to prevent waste, reuse resources, compost responsibly, and recycle better.
+          </p>
+          <div class="hero-cta-group">
+            <a href="analyze.html" class="btn btn-primary" id="hero-analyze-cta">Analyze Your Waste</a>
+            <a href="#features" class="btn btn-secondary">Explore Features</a>
+          </div>
+          <div class="hero-trust-row">
+            <span class="hero-trust-item">&#10003; Food-safety conscious guidance</span>
+            <span class="hero-trust-item">&#10003; Composting &amp; recycling clarity</span>
+            <span class="hero-trust-item">&#10003; Verified EcoScore action tracking</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/images/hero-sustainability.svg" alt="EcoSort AI analyzing food items and packaging for prevention, composting, and recycling">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">About EcoSort AI</span>
+          <h2>Practical decisions for every kitchen scrap and container</h2>
+          <p>
+            EcoSort AI combines computer-vision analysis with food-safety-first environmental guidance so households can separate surplus food, compostable scraps, and clean packaging with confidence.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-hover">
+            <img src="assets/icons/safety.svg" alt="Food safety shield icon" class="feature-icon">
+            <h3>Safety-First Identification</h3>
+            <p>
+              EcoSort AI never guesses food is safe to eat from a photo. When condition is uncertain, it highlights food-safety caution clearly.
+            </p>
+          </article>
+
+          <article class="card card-hover">
+            <img src="assets/icons/compost.svg" alt="Compost leaf icon" class="feature-icon">
+            <h3>Honest Composting Rules</h3>
+            <p>
+              Recommendations distinguish plant trimmings suited for home compost from meat, dairy, oils, and cooked foods that require special handling.
+            </p>
+          </article>
+
+          <article class="card card-hover">
+            <img src="assets/icons/recycle.svg" alt="Recycling arrows icon" class="feature-icon">
+            <h3>No Invented Local Rules</h3>
+            <p>
+              Packaging advice focuses on material separation and contamination prevention while reminding you to verify your municipal recycling guidelines.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">How It Works</span>
+          <h2>From photo upload to confirmed impact in four steps</h2>
+          <p>Simple, transparent, and built for everyday sustainable habits.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card card-hover">
+            <div class="step-number">1</div>
+            <h3>Upload a Photo</h3>
+            <p>Drag and drop a JPG, PNG, or WEBP image (up to 8 MB) of leftovers, kitchen scraps, or food packaging.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="step-number">2</div>
+            <h3>AI Visual Analysis</h3>
+            <p>Our FastAPI backend securely sends your image to Google Gemini for structured identification and classification.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="step-number">3</div>
+            <h3>Review Guidance</h3>
+            <p>Inspect 12 structured sections covering safety caution, waste prevention, reuse, composting, recycling, and uncertainty notes.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="step-number">4</div>
+            <h3>Confirm &amp; Track</h3>
+            <p>Mark actions you actually completed to build your transparent EcoScore and review your personal history anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Platform Features</span>
+          <h2>Everything you need to reduce household food waste</h2>
+          <p>Focused exclusively on food-waste prevention, sorting clarity, and environmental education.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>8 Waste Categories</h3>
+            <p>Classifies items across Edible Surplus Food, Fruit &amp; Vegetable Scraps, Cooked Food Waste, Spoiled Food, Dairy &amp; Animal-Based Waste, Food Packaging, Mixed Waste, and Uncertain items.</p>
+          </div>
+          <div class="card">
+            <h3>Transparent EcoScore</h3>
+            <p>Earn EcoScore points only when you explicitly confirm completing a prevention, reuse, composting, recycling, or responsible disposal action.</p>
+          </div>
+          <div class="card">
+            <h3>Personal Analysis History</h3>
+            <p>Revisit past assessments, filter by waste category, download structured JSON summaries, or delete entries from your private account anytime.</p>
+          </div>
+          <div class="card">
+            <h3>Prevention &amp; Reuse Ideas</h3>
+            <p>Discover storage improvements, portion strategies, and safe repurposing ideas to stop edible ingredients from becoming waste.</p>
+          </div>
+          <div class="card">
+            <h3>Environmental Education Hub</h3>
+            <p>Explore practical guides on food storage, aerobic composting basics, packaging rinsing, and daily waste-reduction routines.</p>
+          </div>
+          <div class="card">
+            <h3>Privacy &amp; Security Built In</h3>
+            <p>Images are processed temporarily without permanent local storage, and your account data is protected in PostgreSQL with strict ownership checks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="awareness">
+      <div class="container">
+        <div class="awareness-banner">
+          <div>
+            <span class="badge badge-green" style="margin-bottom: 14px;">Environmental Awareness</span>
+            <h2>Why household food-waste decisions matter</h2>
+            <p>
+              According to the Food and Agriculture Organization (FAO) and the UN Environment Programme (UNEP) Food Waste Index, significant volumes of edible food are wasted at the household and food-service levels worldwide while organic waste in landfills produces methane emissions.
+            </p>
+            <p>
+              Prioritizing waste prevention first—following frameworks like the EPA Food Recovery Hierarchy—before composting suitable scraps and recycling clean packaging creates the greatest environmental benefit.
+            </p>
+            <p class="source-note">
+              Sources referenced: FAO State of Food and Agriculture, UNEP Food Waste Index Report, and U.S. EPA Food Recovery Hierarchy.
+            </p>
+          </div>
+          <div class="card" style="color: var(--text);">
+            <h3>Start your sustainability log</h3>
+            <p style="color: var(--text-muted); margin-bottom: 18px;">
+              Create a free account to analyze food waste photos, save recommendations, and measure confirmed actions.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <a href="register.html" class="btn btn-primary">Create Free Account</a>
+              <a href="education.html" class="btn btn-outline">Browse Waste Education</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom: 12px;">
+            <img src="assets/logos/ecosort-logo.svg" alt="EcoSort AI">
+            <span>EcoSort AI</span>
+          </a>
+          <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 340px;">
+            AI-powered food waste identification, classification, prevention, composting, recycling, and responsible disposal guidance.
+          </p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="analyze.html">Analyze Waste</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="history.html">Analysis History</a></li>
+            <li><a href="education.html">Environmental Education</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Account &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Sign Up</a></li>
+            <li><a href="profile.html">Profile &amp; Settings</a></li>
+            <li><a href="mailto:support@ecosort-ai.example">support@ecosort-ai.example</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 EcoSort AI. Built for sustainable food-waste management.</span>
+        <span>AI guidance is informational; always verify food safety and local municipal recycling rules.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

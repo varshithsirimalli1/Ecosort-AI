@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="560" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="280" y1="70" x2="280" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16A34A" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#16A34A" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="528" height="408" rx="32" fill="url(#bgGrad)" stroke="#BBF7D0" stroke-width="2"/>
+  <!-- Decorative leaves -->
+  <circle cx="96" cy="94" r="48" fill="#BBF7D0" opacity="0.55"/>
+  <circle cx="468" cy="342" r="56" fill="#BBF7D0" opacity="0.55"/>
+  <!-- Central AI Scanner Card -->
+  <rect x="130" y="54" width="300" height="218" rx="22" fill="#FFFFFF" stroke="#86EFAC" stroke-width="2"/>
+  <rect x="150" y="74" width="260" height="148" rx="14" fill="#F0FDF4" stroke="#BBF7D0" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <!-- Food items inside scan frame -->
+  <!-- Apple / produce -->
+  <circle cx="225" cy="152" r="30" fill="#EF4444" opacity="0.9"/>
+  <path d="M225 122c2-9 9-14 16-14-1 8-7 14-16 14z" fill="#16A34A"/>
+  <!-- Leafy greens -->
+  <path d="M276 172c-12-22-4-48 16-56 14 18 14 44-16 56z" fill="#22C55E"/>
+  <path d="M292 174c4-22 22-38 40-36 2 20-12 38-40 36z" fill="#16A34A"/>
+  <!-- Packaging jar -->
+  <rect x="334" y="128" width="44" height="54" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+  <rect x="340" y="118" width="32" height="10" rx="3" fill="#1E40AF"/>
+  <path d="M348 155l8-8 8 8" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- AI Scan Line -->
+  <rect x="150" y="140" width="260" height="3" fill="#16A34A"/>
+  <rect x="150" y="74" width="260" height="66" rx="14" fill="url(#scanGrad)"/>
+  <!-- Scan Status Pill -->
+  <rect x="174" y="234" width="212" height="24" rx="12" fill="#DCFCE7"/>
+  <circle cx="192" cy="246" r="5" fill="#16A34A"/>
+  <text x="206" y="250" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#14532D">EcoSort AI Classification Ready</text>
+
+  <!-- Bottom 3 Outcome Cards -->
+  <!-- Prevention / Reuse -->
+  <rect x="52" y="302" width="140" height="92" rx="16" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.5"/>
+  <circle cx="80" cy="332" r="14" fill="#DCFCE7"/>
+  <path d="M74 332l4 4 8-8" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="102" y="336" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14532D">Prevent</text>
+  <text x="66" y="362" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4B5563">Store &amp; reuse</text>
+  <text x="66" y="378" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4B5563">safe surplus</text>
+
+  <!-- Compost -->
+  <rect x="210" y="302" width="140" height="92" rx="16" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.5"/>
+  <circle cx="238" cy="332" r="14" fill="#DCFCE7"/>
+  <path d="M232 337c3-9 10-13 15-13-1 8-6 14-15 13z" fill="#16A34A"/>
+  <text x="260" y="336" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14532D">Compost</text>
+  <text x="224" y="362" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4B5563">Organics into</text>
+  <text x="224" y="378" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4B5563">healthy soil</text>
+
+  <!-- Recycle -->
+  <rect x="368" y="302" width="140" height="92" rx="16" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.5"/>
+  <circle cx="396" cy="332" r="14" fill="#DCFCE7"/>
+  <path d="M390 330l6-6 6 6M402 334l-6 6-6-6" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="418" y="336" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14532D">Recycle</text>
+  <text x="382" y="362" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4B5563">Clean &amp; sort</text>
+  <text x="382" y="378" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4B5563">packaging</text>
+</svg>

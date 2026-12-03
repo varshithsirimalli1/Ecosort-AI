@@ -1,0 +1,92 @@
+/* Responsive Breakpoints for Mobile, Tablet, and Desktop */
+
+@media (max-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .history-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-grid,
+  .awareness-banner,
+  .analyze-layout,
+  .dashboard-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbar-inner {
+    flex-wrap: wrap;
+  }
+
+  .nav-links,
+  .nav-actions {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 0 14px;
+  }
+
+  .navbar.open .nav-links,
+  .navbar.open .nav-actions {
+    display: flex;
+  }
+
+  .nav-actions .btn {
+    width: 100%;
+  }
+
+  .auth-shell,
+  .grid-3,
+  .grid-2,
+  .grid-4,
+  .results-grid,
+  .profile-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-aside {
+    padding: 28px 24px;
+  }
+
+  .auth-form-panel {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .kpi-grid,
+  .history-grid,
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 36px 0 44px;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  .awareness-banner {
+    padding: 26px 20px;
+  }
+
+  .results-toolbar .btn {
+    width: 100%;
+  }
+}

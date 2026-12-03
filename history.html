@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis History | EcoSort AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/ecosort-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-require-auth="true">
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logos/ecosort-logo.svg" alt="EcoSort AI Logo">
+        <span>EcoSort AI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" aria-label="Authenticated navigation">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="analyze.html" class="nav-link">Analyze Waste</a>
+        <a href="history.html" class="nav-link active">History</a>
+        <a href="education.html" class="nav-link">Education</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="analyze.html" class="btn btn-primary btn-sm">+ New Analysis</a>
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 56px;">
+    <section class="page-header">
+      <span class="badge badge-green" style="margin-bottom: 8px;">Your Saved Assessments</span>
+      <h1>Analysis History</h1>
+      <p>Review, filter, or manage the food-waste analyses saved to your private account.</p>
+    </section>
+
+    <div id="history-alert" class="alert alert-error hidden"></div>
+
+    <section class="history-toolbar">
+      <input type="search" id="history-search" class="form-input" placeholder="Search by item name...">
+      <select id="history-category" class="form-select">
+        <option value="">All Waste Categories</option>
+        <option value="Edible Surplus Food">Edible Surplus Food</option>
+        <option value="Fruit and Vegetable Scraps">Fruit and Vegetable Scraps</option>
+        <option value="Cooked Food Waste">Cooked Food Waste</option>
+        <option value="Spoiled or Questionable Food">Spoiled or Questionable Food</option>
+        <option value="Dairy and Animal-Based Food Waste">Dairy and Animal-Based Food Waste</option>
+        <option value="Food Packaging">Food Packaging</option>
+        <option value="Mixed Waste">Mixed Waste</option>
+        <option value="Unknown or Uncertain Waste">Unknown or Uncertain Waste</option>
+      </select>
+      <span id="history-count-label" style="color: var(--text-muted); font-size: 0.9rem;"></span>
+    </section>
+
+    <section id="history-grid" class="history-grid">
+      <div class="card">Loading your analysis history...</div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

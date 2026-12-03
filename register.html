@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | EcoSort AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/ecosort-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logos/ecosort-logo.svg" alt="EcoSort AI Logo">
+        <span>EcoSort AI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="education.html" class="nav-link">Education</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-shell">
+      <aside class="auth-aside">
+        <div>
+          <span class="badge badge-green" style="margin-bottom: 14px;">Join EcoSort AI</span>
+          <h2>Make smarter food-waste decisions every day</h2>
+          <p>Create your account to unlock AI waste image analysis, personal history, and verified EcoScore progress tracking.</p>
+          <ul class="auth-benefits">
+            <li>&#10003; Identify food scraps, leftovers, and packaging materials</li>
+            <li>&#10003; Receive clear safety cautions and uncertainty notes</li>
+            <li>&#10003; Track composting, recycling, and prevention milestones</li>
+          </ul>
+        </div>
+        <div style="font-size: 0.84rem; color: #DCFCE7;">
+          We never require your street address.
+        </div>
+      </aside>
+
+      <section class="auth-form-panel">
+        <h1>Create your account</h1>
+        <p class="auth-subtitle">Start tracking your food-waste reduction journey.</p>
+
+        <div id="auth-alert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="register-full-name" class="form-label">Full name</label>
+            <input type="text" id="register-full-name" name="full_name" class="form-input" placeholder="e.g., Maya Lin" minlength="2" maxlength="120" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="register-email" class="form-label">Email address</label>
+            <input type="email" id="register-email" name="email" class="form-input" placeholder="you@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="register-password" class="form-label">Password</label>
+            <input type="password" id="register-password" name="password" class="form-input" placeholder="At least 8 characters" minlength="8" maxlength="128" required autocomplete="new-password">
+            <div class="form-help">Use at least 8 characters.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="register-confirm-password" class="form-label">Confirm password</label>
+            <input type="password" id="register-confirm-password" name="confirm_password" class="form-input" placeholder="Re-enter your password" minlength="8" maxlength="128" required autocomplete="new-password">
+          </div>
+
+          <button type="submit" id="register-submit-btn" class="btn btn-primary auth-submit-btn">
+            Create Account
+          </button>
+        </form>
+
+        <p class="auth-footer-link">
+          Already have an account? <a href="login.html">Log in</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

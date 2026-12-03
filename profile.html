@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings | EcoSort AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/ecosort-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-require-auth="true">
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logos/ecosort-logo.svg" alt="EcoSort AI Logo">
+        <span>EcoSort AI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" aria-label="Authenticated navigation">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="analyze.html" class="nav-link">Analyze Waste</a>
+        <a href="history.html" class="nav-link">History</a>
+        <a href="education.html" class="nav-link">Education</a>
+        <a href="profile.html" class="nav-link active">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 56px;">
+    <section class="page-header">
+      <span class="badge badge-green" style="margin-bottom: 8px;">Account &amp; Preferences</span>
+      <h1>User Profile and Settings</h1>
+      <p>Manage your display name, coarse region, sustainability preferences, theme, and password.</p>
+    </section>
+
+    <div id="profile-alert" class="alert hidden"></div>
+
+    <section class="profile-grid">
+      <article class="card">
+        <h2 style="margin-bottom: 16px;">Profile &amp; Account Settings</h2>
+        <form id="profile-form">
+          <div class="form-group">
+            <label for="profile-full-name" class="form-label">Full name</label>
+            <input type="text" id="profile-full-name" class="form-input" minlength="2" maxlength="120" required>
+          </div>
+
+          <div class="form-group">
+            <label for="profile-email" class="form-label">Email address</label>
+            <input type="email" id="profile-email" class="form-input" disabled>
+            <div class="form-help">Your login email is verified and read-only.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="profile-region" class="form-label">General region / city (optional)</label>
+            <input type="text" id="profile-region" class="form-input" maxlength="120" placeholder="e.g., Pacific Northwest, US">
+            <div class="form-help">For privacy, please enter only a broad region or city — never a street address.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="profile-compost-access" class="form-label">Composting setup</label>
+            <select id="profile-compost-access" class="form-select">
+              <option value="none">No composting bin currently</option>
+              <option value="backyard">Backyard compost bin / pile</option>
+              <option value="municipal">Municipal curbside organics pickup</option>
+              <option value="community">Community drop-off compost</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="profile-theme" class="form-label">Interface theme</label>
+            <select id="profile-theme" class="form-select">
+              <option value="light">Clean White &amp; Green (Default)</option>
+              <option value="eco">Soft Mint Eco</option>
+              <option value="dark">Dark Slate Green</option>
+            </select>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="profile-notifications">
+            <span>Enable sustainability tips and reminder notifications</span>
+          </label>
+
+          <button type="submit" id="save-profile-btn" class="btn btn-primary">Save Profile Settings</button>
+        </form>
+      </article>
+
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <article class="card">
+          <h2 style="margin-bottom: 16px;">Update Password</h2>
+          <form id="password-form">
+            <div class="form-group">
+              <label for="current-password" class="form-label">Current password</label>
+              <input type="password" id="current-password" class="form-input" required autocomplete="current-password">
+            </div>
+
+            <div class="form-group">
+              <label for="new-password" class="form-label">New password</label>
+              <input type="password" id="new-password" class="form-input" minlength="8" maxlength="128" required autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+              <label for="confirm-new-password" class="form-label">Confirm new password</label>
+              <input type="password" id="confirm-new-password" class="form-input" minlength="8" maxlength="128" required autocomplete="new-password">
+            </div>
+
+            <button type="submit" id="save-password-btn" class="btn btn-secondary">Update Password</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2 style="margin-bottom: 8px;">Session Management</h2>
+          <p style="color: var(--text-muted); margin-bottom: 16px;">
+            Sign out of EcoSort AI on this device. Your saved analyses and EcoScore remain securely stored.
+          </p>
+          <button type="button" id="profile-logout-btn" class="btn btn-danger">Logout of Account</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

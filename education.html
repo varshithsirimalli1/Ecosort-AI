@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Environmental Education | EcoSort AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/ecosort-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logos/ecosort-logo.svg" alt="EcoSort AI Logo">
+        <span>EcoSort AI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link hidden" data-auth-only>Dashboard</a>
+        <a href="analyze.html" class="nav-link hidden" data-auth-only>Analyze Waste</a>
+        <a href="history.html" class="nav-link hidden" data-auth-only>History</a>
+        <a href="education.html" class="nav-link active">Education</a>
+        <a href="profile.html" class="nav-link hidden" data-auth-only>Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm" data-guest-only>Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm" data-guest-only>Sign Up</a>
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm hidden" data-auth-only>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 56px;">
+    <section class="page-header">
+      <span class="badge badge-green" style="margin-bottom: 8px;">Environmental Education Hub</span>
+      <h1>Practical Food Waste &amp; Sustainability Guides</h1>
+      <p>Evidence-aligned fundamentals on prevention, storage, composting, recycling, and responsible disposal.</p>
+    </section>
+
+    <section style="margin-bottom: 44px;">
+      <h2 style="margin-bottom: 18px;">Core Sustainability Topics</h2>
+      <div id="education-topics-grid" class="grid-2">
+        <div class="card">Loading environmental education guides...</div>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin-bottom: 18px;">EcoSort AI Waste Classification Guide</h2>
+      <div id="education-categories-grid" class="grid-2">
+        <div class="card">Loading waste categories...</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const FALLBACK_TOPICS = [
+        {
+          title: "Understanding Food Waste",
+          subtitle: "Why separating and preventing food waste matters for households and ecosystems",
+          key_points: [
+            "Food waste occurs across production, retail, and household kitchens, often from over-purchasing and storage issues.",
+            "Organic waste decomposing without oxygen in landfills emits methane, whereas source prevention and aerobic composting reduce emissions."
+          ],
+          practical_actions: [
+            "Audit what gets discarded in your kitchen for one week.",
+            "Keep organic scraps separate from dry packaging."
+          ]
+        },
+        {
+          title: "Food Waste Prevention",
+          subtitle: "Stopping waste before it enters the bin",
+          key_points: [
+            "Source prevention sits at the top of the EPA Food Recovery Hierarchy.",
+            "Check your fridge and pantry before shopping and plan meals around perishable items."
+          ],
+          practical_actions: [
+            "Create a 'Use First' fridge bin for items nearing peak ripeness.",
+            "Freeze surplus bread or portioned cooked grains early."
+          ]
+        }
+      ];
+
+      function renderTopics(topics) {
+        const container = document.getElementById("education-topics-grid");
+        container.innerHTML = "";
+        topics.forEach((topic) => {
+          const card = document.createElement("article");
+          card.className = "card edu-topic-card";
+          const pointsHtml = (topic.key_points || []).map((p) => `<li>${escapeHtml(p)}</li>`).join("");
+          const actionsHtml = (topic.practical_actions || []).map((a) => `<li>${escapeHtml(a)}</li>`).join("");
+          card.innerHTML = `
+            <h3>${escapeHtml(topic.title)}</h3>
+            <div class="edu-subtitle">${escapeHtml(topic.subtitle || "")}</div>
+            <ul class="edu-list">${pointsHtml}</ul>
+            <div class="edu-actions-box">
+              <strong>Practical Daily Steps</strong>
+              <ul class="edu-list" style="margin-bottom: 0;">${actionsHtml}</ul>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function renderCategories(categories) {
+        const container = document.getElementById("education-categories-grid");
+        container.innerHTML = "";
+        categories.forEach((cat) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `
+            <span class="badge badge-green" style="margin-bottom: 10px;">${escapeHtml(cat.name)}</span>
+            <p style="margin-top: 0; color: var(--text-muted);">${escapeHtml(cat.summary)}</p>
+            <p style="margin-bottom: 8px; font-size: 0.9rem;"><strong>Best Practice:</strong> ${escapeHtml(cat.best_practice)}</p>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);"><strong>Compost Note:</strong> ${escapeHtml(cat.compost_note)}</p>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        try {
+          const [topicsRes, categoriesRes] = await Promise.all([
+            window.EcoSortAPI.getEducationTopics(),
+            window.EcoSortAPI.getEducationCategories(),
+          ]);
+          renderTopics(topicsRes.topics || FALLBACK_TOPICS);
+          renderCategories(categoriesRes.categories || []);
+        } catch (err) {
+          renderTopics(FALLBACK_TOPICS);
+          document.getElementById("education-categories-grid").innerHTML =
+            '<div class="card">Connect the backend API to view the live category reference.</div>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

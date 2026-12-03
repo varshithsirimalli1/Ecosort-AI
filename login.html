@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | EcoSort AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/ecosort-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logos/ecosort-logo.svg" alt="EcoSort AI Logo">
+        <span>EcoSort AI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="education.html" class="nav-link">Education</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-shell">
+      <aside class="auth-aside">
+        <div>
+          <span class="badge badge-green" style="margin-bottom: 14px;">Welcome Back</span>
+          <h2>Continue building sustainable food habits</h2>
+          <p>Sign in to analyze food waste photos, revisit your saved guidance, and grow your EcoScore through verified actions.</p>
+          <ul class="auth-benefits">
+            <li>&#10003; Instant Gemini-powered food &amp; packaging classification</li>
+            <li>&#10003; Private analysis history stored securely in PostgreSQL</li>
+            <li>&#10003; Transparent EcoScore tracking for confirmed actions</li>
+          </ul>
+        </div>
+        <div style="font-size: 0.84rem; color: #DCFCE7;">
+          EcoSort AI &bull; Sustainable Food Waste Platform
+        </div>
+      </aside>
+
+      <section class="auth-form-panel">
+        <h1>Log in to EcoSort AI</h1>
+        <p class="auth-subtitle">Enter your account credentials to access your dashboard.</p>
+
+        <div id="auth-alert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email" class="form-label">Email address</label>
+            <input type="email" id="login-email" name="email" class="form-input" placeholder="you@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" class="form-label">Password</label>
+            <input type="password" id="login-password" name="password" class="form-input" placeholder="Enter your password" required autocomplete="current-password">
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary auth-submit-btn">
+            Log In
+          </button>
+        </form>
+
+        <p class="auth-footer-link">
+          Don&apos;t have an account? <a href="register.html">Create one here</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

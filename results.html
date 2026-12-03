@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Results | EcoSort AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/ecosort-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/analyze.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-require-auth="true">
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logos/ecosort-logo.svg" alt="EcoSort AI Logo">
+        <span>EcoSort AI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" aria-label="Authenticated navigation">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="analyze.html" class="nav-link">Analyze Waste</a>
+        <a href="history.html" class="nav-link">History</a>
+        <a href="education.html" class="nav-link">Education</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 56px;">
+    <section class="page-header">
+      <span class="badge badge-green" style="margin-bottom: 8px;">AI Waste Assessment</span>
+      <h1>Analysis Results</h1>
+      <p id="results-timestamp">Loading saved analysis details...</p>
+    </section>
+
+    <div id="results-alert" class="alert alert-error hidden"></div>
+
+    <div id="results-content" class="hidden">
+      <section class="card results-header-card">
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <span class="badge badge-green" id="res-category-badge">Category</span>
+            <span class="badge badge-blue" id="res-confidence-badge">Confidence: Low</span>
+          </div>
+          <h2 id="res-item-name" style="margin-bottom: 6px;">Identified Item</h2>
+          <p id="res-item-description" style="margin: 0; color: var(--text-muted); max-width: 680px;"></p>
+        </div>
+
+        <div class="results-toolbar">
+          <button type="button" id="save-analysis-btn" class="btn btn-secondary btn-sm">Saved to History &#10003;</button>
+          <button type="button" id="download-result-btn" class="btn btn-outline btn-sm">Download Result</button>
+          <a href="analyze.html" class="btn btn-primary btn-sm">Analyze Another Image</a>
+        </div>
+      </section>
+
+      <section id="safety-banner" class="card safety-banner">
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+          <img src="assets/icons/safety.svg" alt="Food safety caution" style="width: 38px; height: 38px; flex-shrink: 0;">
+          <div>
+            <h3 style="margin-bottom: 4px; color: inherit;">4. Food Safety Caution (<span id="res-safety-status">uncertain</span>)</h3>
+            <p id="res-safety-advice" style="margin: 0;"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-grid">
+        <article class="card result-card">
+          <h3>1. Identified Item</h3>
+          <p id="card-identified-item" style="margin: 0; color: var(--text-muted);"></p>
+        </article>
+
+        <article class="card result-card">
+          <h3>2. Waste Category &amp; Reason</h3>
+          <p><strong id="card-waste-category"></strong></p>
+          <p id="card-category-reason" style="margin: 0; color: var(--text-muted);"></p>
+        </article>
+
+        <article class="card result-card">
+          <h3>3. Identification Confidence</h3>
+          <p id="card-confidence-detail" style="margin: 0; color: var(--text-muted);"></p>
+        </article>
+
+        <article class="card result-card">
+          <h3>4. Food Safety Guidance</h3>
+          <p id="card-safety-detail" style="margin: 0; color: var(--text-muted);"></p>
+        </article>
+
+        <article class="card result-card">
+          <h3>5. Waste Prevention Suggestions</h3>
+          <ul id="list-waste-prevention" class="result-list"></ul>
+          <div class="action-confirm-row">
+            <span style="font-size: 0.84rem; color: var(--text-light);">+15 EcoScore when confirmed</span>
+            <button type="button" class="btn btn-secondary btn-sm confirm-action-btn" data-action-type="prevention">
+              Mark Suggested Action as Completed
+            </button>
+          </div>
+        </article>
+
+        <article class="card result-card">
+          <h3>6. Reuse Options</h3>
+          <ul id="list-reuse-options" class="result-list"></ul>
+          <div class="action-confirm-row">
+            <span style="font-size: 0.84rem; color: var(--text-light);">+12 EcoScore when confirmed</span>
+            <button type="button" class="btn btn-secondary btn-sm confirm-action-btn" data-action-type="reuse">
+              Mark Suggested Action as Completed
+            </button>
+          </div>
+        </article>
+
+        <article class="card result-card">
+          <h3>7. Composting Guidance</h3>
+          <p style="margin-bottom: 8px;">Compost suitability: <span class="badge badge-green" id="res-compost-suitable">uncertain</span></p>
+          <ul id="list-composting" class="result-list"></ul>
+          <div class="action-confirm-row">
+            <span style="font-size: 0.84rem; color: var(--text-light);">+10 EcoScore when confirmed</span>
+            <button type="button" class="btn btn-secondary btn-sm confirm-action-btn" data-action-type="composting">
+              Mark Suggested Action as Completed
+            </button>
+          </div>
+        </article>
+
+        <article class="card result-card">
+          <h3>8. Recycling Guidance</h3>
+          <p style="margin-bottom: 8px;">Detected materials: <strong id="res-recycling-materials">None detected</strong></p>
+          <ul id="list-recycling" class="result-list"></ul>
+          <div class="action-confirm-row">
+            <span style="font-size: 0.84rem; color: var(--text-light);">+8 EcoScore when confirmed</span>
+            <button type="button" class="btn btn-secondary btn-sm confirm-action-btn" data-action-type="recycling">
+              Mark Suggested Action as Completed
+            </button>
+          </div>
+        </article>
+
+        <article class="card result-card">
+          <h3>9. Disposal Recommendations</h3>
+          <ul id="list-disposal" class="result-list"></ul>
+          <div class="action-confirm-row">
+            <span style="font-size: 0.84rem; color: var(--text-light);">+5 EcoScore when confirmed</span>
+            <button type="button" class="btn btn-secondary btn-sm confirm-action-btn" data-action-type="disposal">
+              Mark Suggested Action as Completed
+            </button>
+          </div>
+        </article>
+
+        <article class="card result-card">
+          <h3>10. Environmental Awareness</h3>
+          <ul id="list-environmental-impact" class="result-list"></ul>
+        </article>
+
+        <article class="card result-card">
+          <h3>11. Additional Tips</h3>
+          <ul id="list-additional-tips" class="result-list"></ul>
+        </article>
+
+        <article class="card result-card">
+          <h3>12. Uncertainty Notes</h3>
+          <ul id="list-uncertainty-notes" class="result-list"></ul>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>
