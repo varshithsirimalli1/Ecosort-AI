@@ -6,7 +6,7 @@
  * (for example: "https://ecosort-backend.vercel.app").
  */
 (function (global) {
-  const PRODUCTION_API_URL = "";
+  const PRODUCTION_API_URL = "https://ecosort-backend-steel.vercel.app";
 
   const isLocalHost =
     global.location.hostname === "localhost" ||
